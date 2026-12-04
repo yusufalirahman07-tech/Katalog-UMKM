@@ -1,0 +1,52 @@
+import type { merchant } from '../types/merchant';
+
+export const merchants: merchant[] = [
+    {
+        id: 1,
+        name: 'Batik Tulis Giriloyo',
+        city: 'Bantul',
+        tier: 'verified',
+        rating: 4.9,
+        is_open: true,
+        min_order: 50000,
+        promo_text: 'Diskon 10% min. Belanja 50rb',
+    },
+    {
+        id: 2,
+        name: 'Bakpia Pathok Bu Sri',
+        city: 'Yogyakarta',
+        tier: 'unggulan',
+        rating: 4.6,
+        is_open: true,
+        min_order: 0,
+        promo_text: 'Gratis Ongkir di Area DIY',
+    },
+    {
+        id: 3,
+        name: 'Kopi Merapi Roast',
+        city: 'Sleman',
+        tier: 'reguler',
+        rating: 3.8,
+        is_open: false,
+        min_order: 25000,
+    },
+    {
+        id: 4,
+        name: 'Kerajian Perak Kotagede',
+        city: 'Yogyakarta',
+        tier: 'verified',
+        rating: 4.4,
+        is_open: false,
+        min_order: 100000,
+        promo_text: 'Bonus Kotak Perhiasan Ekslusif',
+    },
+    {
+        id: 5,
+        name: 'Geblek & Tempe Benguk Mak Tin',
+        city: 'Kulon Progo',
+        tier: 'unggulan',
+        rating: 4.7,
+        is_open: true,
+        min_order: 15000,
+    },
+];
