@@ -1,5 +1,9 @@
 import { merchants } from './data/merchant';
 import { MerchantList } from './components/MerchantList';
+import ProductCounter from './components/ProductCounter'
+import UserProfile from './components/userProfile';
+import ContactForm from './components/ContactForm';
+import TodoList from './components/TodoList';
 
 export function App() {
   return (
@@ -10,6 +14,10 @@ export function App() {
       </header>
 
       <MerchantList merchants={merchants} />
+      <ProductCounter />
+      <UserProfile />
+      <ContactForm />
+      <TodoList />
     </main>
   );
 }

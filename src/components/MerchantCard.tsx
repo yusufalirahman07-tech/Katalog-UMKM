@@ -44,6 +44,9 @@ export function MerchantCard({ merchant }: MerchantCardProps) {
             {merchant.promo_text && (
                 <div className="promo-box">🏷️ {merchant.promo_text}</div>
             )}
+            <p className="merchant-sku">
+                <small>Kode SKU: {merchant.sku}</small>
+            </p>
         </article>
     );
 }
