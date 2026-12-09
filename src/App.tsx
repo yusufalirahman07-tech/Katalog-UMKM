@@ -4,6 +4,7 @@ import ProductCounter from './components/ProductCounter'
 import UserProfile from './components/userProfile';
 import ContactForm from './components/ContactForm';
 import TodoList from './components/TodoList';
+import Timer from './components/Timer';
 
 export function App() {
   return (
@@ -15,9 +16,10 @@ export function App() {
 
       <MerchantList merchants={merchants} />
       <ProductCounter />
-      <UserProfile />
+      <UserProfile userId={1} />
       <ContactForm />
       <TodoList />
+      <Timer />
     </main>
   );
 }

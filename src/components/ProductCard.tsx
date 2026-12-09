@@ -1,5 +1,4 @@
 // src/components/ProductCard.tsx
-import { merchants } from '../data/merchant'
 import type { product } from '../types/product'
 
 interface ProductCardProps {
@@ -32,7 +31,7 @@ function ProductCard({ product }: ProductCardProps) {
             </p>
 
             <p className="product-sku">
-                <small>Kode SKU: {merchant.sku}</small>
+                <small>Kode SKU: {product.sku}</small>
             </p>
         </article>
     )
