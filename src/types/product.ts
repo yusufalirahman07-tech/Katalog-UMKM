@@ -12,3 +12,5 @@ export interface product {
     merchant_name: string;
     created_at: string;
 }
+
+export type CreatePoductInput = Omit<product, 'id' | 'created_ad'>;

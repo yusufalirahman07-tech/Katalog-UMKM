@@ -1,174 +1,99 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
-  line-height: 1.5;
-}
-
 .app-container {
-  max-width: 1120px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 24px 16px;
 }
 
-.app-header {
-  margin-bottom: 1.5rem;
+.merchant-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 32px;
 }
 
-.app-header h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.75rem;
+@media (max-width: 768px) {
+  .merchant-form-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
-.app-header p {
+.merchant-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+
+.form-field input[type='text'],
+.form-field input[type='number'],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row label {
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.input-invalid {
+  border-color: #dc2626 !important;
+  outline-color: #dc2626;
+}
+
+.form-error {
   margin: 0;
-  color: #475569;
+  color: #dc2626;
+  font-size: 0.825rem;
+}
+
+.btn-submit {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+.merchant-preview {
+  padding: 20px;
+  border: 1px dashed #9ca3af;
+  border-radius: 8px;
 }
 
 .merchant-summary {
-  margin: 0 0 1rem;
   font-weight: 600;
-  color: #334155;
-}
-
-.empty-state {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  background-color: #ffffff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 12px;
-  color: #64748b;
-}
-
-/* CSS Grid Responsif */
-.merchant-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-/* Kartu Mitra */
-.merchant-card {
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* Dynamic Class untuk Toko Tutup */
-.merchant-closed {
-  opacity: 0.65;
-  background-color: #f1f5f9;
-}
-
-.merchant-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-/* Status Badge & 4 Varian */
-.status-badge {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 9999px;
-}
-
-.badge-success {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.badge-warning {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.badge-danger {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
-
-.badge-neutral {
-  background-color: #e2e8f0;
-  color: #334155;
-}
-
-.merchant-name {
-  margin: 0 0 0.25rem;
-  font-size: 1.125rem;
-  color: #0f172a;
-}
-
-.merchant-city {
-  margin: 0 0 0.75rem;
-  font-size: 0.875rem;
-  color: #64748b;
-}
-
-.merchant-rating-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.merchant-rating {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-/* Rating Label (Bonus) */
-.rating-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
-}
-
-.rating-high {
-  background-color: #ecfdf5;
-  color: #047857;
-}
-
-.rating-mid {
-  background-color: #fffbeb;
-  color: #b45309;
-}
-
-.rating-low {
-  background-color: #fef2f2;
-  color: #b91c1c;
-}
-
-.merchant-min-order {
-  margin: 0 0 0.75rem;
-  font-size: 0.875rem;
-  color: #334155;
-}
-
-/* Kotak Promo */
-.promo-box {
-  margin-top: auto;
-  padding: 0.6rem 0.75rem;
-  background-color: #eff6ff;
-  border: 1px dashed #3b82f6;
-  border-radius: 8px;
-  color: #1d4ed8;
-  font-size: 0.825rem;
-  font-weight: 600;
+  margin-bottom: 12px;
 }

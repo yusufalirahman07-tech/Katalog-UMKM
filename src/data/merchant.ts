@@ -1,9 +1,8 @@
-import type { merchant } from '../types/merchant';
+import type { Merchant } from '../types/merchant';
 
-export const merchants: merchant[] = [
+export const merchants: Merchant[] = [
     {
         id: 1,
-        sku: 'Aku Jawa123',
         name: 'Batik Tulis Giriloyo',
         city: 'Bantul',
         tier: 'verified',
@@ -14,7 +13,6 @@ export const merchants: merchant[] = [
     },
     {
         id: 2,
-        sku: 'Mantap123',
         name: 'Bakpia Pathok Bu Sri',
         city: 'Yogyakarta',
         tier: 'unggulan',
@@ -25,7 +23,6 @@ export const merchants: merchant[] = [
     },
     {
         id: 3,
-        sku: 'Ngopi rek123',
         name: 'Kopi Merapi Roast',
         city: 'Sleman',
         tier: 'reguler',
@@ -35,7 +32,6 @@ export const merchants: merchant[] = [
     },
     {
         id: 4,
-        sku: 'Opo masseh123',
         name: 'Kerajian Perak Kotagede',
         city: 'Yogyakarta',
         tier: 'verified',
@@ -46,7 +42,6 @@ export const merchants: merchant[] = [
     },
     {
         id: 5,
-        sku: 'Mantapnya pool123',
         name: 'Geblek & Tempe Benguk Mak Tin',
         city: 'Kulon Progo',
         tier: 'unggulan',

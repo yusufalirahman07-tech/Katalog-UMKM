@@ -1,8 +1,8 @@
-import type { merchant } from '../types/merchant';
+import type { Merchant } from '../types/merchant';
 import { MerchantCard } from './MerchantCard';
 
 interface MerchantListProps {
-    merchants: merchant[];
+    merchants: Merchant[];
 }
 
 export function MerchantList({ merchants }: MerchantListProps) {
