@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { MerchantForm } from './components/MerchantForm'
 import { MerchantList } from './components/MerchantList'
-import { merchants as initialMerchants } from './data/merchant'
 import type { Merchant } from './types/merchant'
+import { MerchantsPage } from './pages/MerchantsPage'
 
 export function App() {
-  const [merchants, setMerchants] = useState<Merchant[]>(initialMerchants)
+  const [merchants, setMerchants] = useState<Merchant[]>([])
 
   const handleAddMerchant = (newMerchantData: Omit<Merchant, 'id'>) => {
     const newMerchant: Merchant = {
@@ -27,6 +27,7 @@ export function App() {
           Menampilkan {merchants.length} mitra ({openCount} sedang buka)
         </p>
         <MerchantList merchants={merchants} />
+        <MerchantsPage />
       </section>
     </main>
   )
