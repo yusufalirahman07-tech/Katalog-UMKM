@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 function MultiEffectComponent() {
     const [count, setCount] = useState(0);
@@ -19,7 +19,7 @@ function MultiEffectComponent() {
     useEffect(() => {
         console.log('Komponen ini pertama kali dimuat!');
         // Contoh: Mengatur event listener global yang hanya perlu sekali
-        const handleKeyDown = (e) => {
+        const handleKeyDown = (e: KeyboardEvent) => {
             console.log(`Tombol ${e.key} ditekan.`);
         };
         window.addEventListener('keydown', handleKeyDown);

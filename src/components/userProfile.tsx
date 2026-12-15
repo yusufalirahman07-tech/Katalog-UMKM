@@ -1,7 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
-function UserProfile({ userId }) {
-    const [user, setUser] = useState(null);
+interface User {
+    name: string;
+    email: string;
+}
+
+interface UserProfileProps {
+    userId: number;
+}
+
+function UserProfile({ userId }: UserProfileProps) {
+    const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
