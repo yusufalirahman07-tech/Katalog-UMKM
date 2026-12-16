@@ -3,9 +3,15 @@ import { MerchantCard } from './MerchantCard';
 
 interface MerchantListProps {
     merchants: Merchant[];
+    favoriteIds?: number[];
+    onToggleFavorite?: (merchantId: number) => void;
 }
 
-export function MerchantList({ merchants }: MerchantListProps) {
+export function MerchantList({
+    merchants,
+    favoriteIds,
+    onToggleFavorite,
+}: MerchantListProps) {
     if (merchants.length === 0) {
         return (
             <p className="empty-state">Belum ada mitra UMKM yang terdaftar.</p>
@@ -27,7 +33,14 @@ export function MerchantList({ merchants }: MerchantListProps) {
 
             <div className="merchant-list">
                 {sortedMerchants.map((merchant) => (
-                    <MerchantCard key={merchant.id} merchant={merchant} />
+                    <MerchantCard
+                        key={merchant.id}
+                        merchant={merchant}
+                        isFavorite={favoriteIds?.includes(merchant.id) ?? false}
+                        onToggleFavorite={
+                            onToggleFavorite ? () => onToggleFavorite(merchant.id) : undefined
+                        }
+                    />
                 ))}
             </div>
         </section>
