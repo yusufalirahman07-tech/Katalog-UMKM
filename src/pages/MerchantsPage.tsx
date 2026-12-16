@@ -41,6 +41,23 @@ export function MerchantsPage() {
         }
     }, [])
 
+    const filteredMerchants = merchants.filter((merchant) => {
+        if (statusFilter === 'buka') return merchant.is_open
+        if (statusFilter === 'tutup') return !merchant.is_open
+        return true
+    })
+
+    useEffect(() => {
+        const previousTitle = document.title
+        document.title = `Direktori Mitra (${filteredMerchants.length})`
+
+        return () => {
+            document.title = previousTitle.startsWith('Direktori Mitra')
+                ? 'Katalog UMKM'
+                : previousTitle
+        }
+    }, [filteredMerchants.length])
+
     if (isLoading) {
         return <p>Sedang memuat data mitra...</p>
     }
@@ -56,12 +73,6 @@ export function MerchantsPage() {
                 : [...prev, merchantId]
         )
     }
-
-    const filteredMerchants = merchants.filter((merchant) => {
-        if (statusFilter === 'buka') return merchant.is_open
-        if (statusFilter === 'tutup') return !merchant.is_open
-        return true
-    })
 
     const openFilteredCount = filteredMerchants.filter((m) => m.is_open).length
 
