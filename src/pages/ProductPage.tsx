@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import type { product } from "../types/product";
-import { getProducts } from "../api/product";
+import type { CreateProductInput, product } from "../types/product";
+import { getProducts, createProduct } from "../api/product";
 import ProductList from "../components/ProductList";
+import ProductForm from "../components/ProductForm";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<product[]>([]);
@@ -40,6 +41,12 @@ export default function ProductsPage() {
     };
   }, []);
 
+  async function handleCreateProduct(input: CreateProductInput) {
+    const newProduct = await createProduct(input);
+
+    setProducts((currentProduct) => [...currentProduct, newProduct]);
+  }
+
   if (isLoading)
     return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -52,6 +59,14 @@ export default function ProductsPage() {
 
   return (
     <section>
+      <ProductForm onSubmit={handleCreateProduct} />
+      <hr
+        style={{
+          margin: "24px 0",
+          border: "none",
+          borderTop: "1px solid #e2e8f0",
+        }}
+      />
       <p>Menampilkan {products.length} produk dari server</p>
       <ProductList products={products} />
     </section>

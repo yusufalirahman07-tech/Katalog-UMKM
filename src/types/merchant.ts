@@ -19,3 +19,13 @@ export interface MerchantFormValues {
     promo_text: string
     agree: boolean
 }
+
+export interface CreateMerchantInput {
+    name: string
+    city: string
+    tier: MerchantTier
+    min_order: number
+    promo_text?: string
+    is_open: boolean
+    rating: number
+}
