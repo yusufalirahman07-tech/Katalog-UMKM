@@ -1,10 +1,12 @@
-import type { merchant, MerchantTier } from '../types/merchant';
+import type { Merchant, MerchantTier } from '../types/merchant';
 import { formatMinOrder } from '../utils/merchantFormat';
 import { StatusBadge, type BadgeVariant } from './StatusBadge';
 import { RatingLabel } from './RatingLabel';
 
 interface MerchantCardProps {
-    merchant: merchant;
+    merchant: Merchant;
+    isFavorite?: boolean;
+    onToggleFavorite?: () => void;
 }
 
 const TIER_CONFIG: Record<
@@ -16,7 +18,11 @@ const TIER_CONFIG: Record<
     reguler: { label: 'Reguler', variant: 'neutral' },
 };
 
-export function MerchantCard({ merchant }: MerchantCardProps) {
+export function MerchantCard({
+    merchant,
+    isFavorite = false,
+    onToggleFavorite,
+}: MerchantCardProps) {
     const tierInfo = TIER_CONFIG[merchant.tier];
 
     return (
@@ -29,6 +35,28 @@ export function MerchantCard({ merchant }: MerchantCardProps) {
                     variant={merchant.is_open ? 'success' : 'danger'}
                 />
                 <StatusBadge label={tierInfo.label} variant={tierInfo.variant} />
+                {onToggleFavorite && (
+                    <button
+                        type="button"
+                        onClick={onToggleFavorite}
+                        aria-label={isFavorite ? 'Hapus dari favorit' : 'Tambah ke favorit'}
+                        aria-pressed={isFavorite}
+                        style={{
+                            marginLeft: 'auto',
+                            border: '1px solid #cbd5e1',
+                            borderRadius: '9999px',
+                            padding: '0.2rem 0.6rem',
+                            background: isFavorite ? '#ffe4e6' : '#ffffff',
+                            color: isFavorite ? '#e11d48' : '#475569',
+                            cursor: 'pointer',
+                            fontSize: '0.9rem',
+                            fontWeight: 600,
+                            lineHeight: 1,
+                        }}
+                    >
+                        {isFavorite ? '♥' : '♡'}
+                    </button>
+                )}
             </div>
 
             <h3 className="merchant-name">{merchant.name}</h3>

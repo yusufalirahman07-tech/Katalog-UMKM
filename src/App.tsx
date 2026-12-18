@@ -1,17 +1,36 @@
-import { merchants } from './data/merchant';
-import { MerchantList } from './components/MerchantList';
+import { useState } from 'react'
+import { MerchantForm } from './components/MerchantForm'
+import { MerchantList } from './components/MerchantList'
+import type { Merchant } from './types/merchant'
+import { MerchantsPage } from './pages/MerchantsPage'
 
 export function App() {
+  const [merchants, setMerchants] = useState<Merchant[]>([])
+
+  const handleAddMerchant = (newMerchantData: Omit<Merchant, 'id'>) => {
+    const newMerchant: Merchant = {
+      ...newMerchantData,
+      id: Date.now(),
+    }
+    setMerchants((prev) => [...prev, newMerchant])
+  }
+
+  const openCount = merchants.filter((m) => m.is_open).length
+
   return (
     <main className="app-container">
-      <header className="app-header">
-        <h1>Direktori Mitra UMKM</h1>
-        <p>Temukan toko dan pengrajin lokal terpercaya di sekitar Anda</p>
-      </header>
+      <h1>Direktori Mitra UMKM</h1>
+      <MerchantForm onSubmitMerchant={handleAddMerchant} />
 
-      <MerchantList merchants={merchants} />
+      <section aria-label="Daftar Mitra">
+        <p className="merchant-summary">
+          Menampilkan {merchants.length} mitra ({openCount} sedang buka)
+        </p>
+        <MerchantList merchants={merchants} />
+        <MerchantsPage />
+      </section>
     </main>
-  );
+  )
 }
 
-export default App;
+export default App
