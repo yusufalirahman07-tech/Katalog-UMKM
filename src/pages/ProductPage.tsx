@@ -1,6 +1,16 @@
+// src/pages/ProductsPage.tsx
 import { useEffect, useState } from "react";
-import type { CreateProductInput, product } from "../types/product";
-import { getProducts, createProduct } from "../api/product";
+import type {
+  CreateProductInput,
+  product,
+  UpdateProductInput,
+} from "../types/product";
+import {
+  getProducts,
+  createProduct,
+  deleteProduct,
+  updateProduct,
+} from "../api/product";
 import ProductList from "../components/ProductList";
 import ProductForm from "../components/ProductForm";
 
@@ -47,6 +57,21 @@ export default function ProductsPage() {
     setProducts((currentProduct) => [...currentProduct, newProduct]);
   }
 
+  async function handleDeleteProduct(id: number) {
+    try {
+      await deleteProduct(id);
+      setProducts((current) => current.filter((p) => p.id !== id));
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Gagal menghapus produk");
+    }
+  }
+
+  async function handleSaveProduct(id: number, input: UpdateProductInput) {
+    const updatedProduct = await updateProduct(id, input);
+
+    setProducts((c) => c.map((p) => (p.id === id ? updatedProduct : p)));
+  }
+
   if (isLoading)
     return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
@@ -60,15 +85,15 @@ export default function ProductsPage() {
   return (
     <section>
       <ProductForm onSubmit={handleCreateProduct} />
-      <hr
-        style={{
-          margin: "24px 0",
-          border: "none",
-          borderTop: "1px solid #e2e8f0",
-        }}
+      <hr className="section-divider" />
+      <p className="products-summary">
+        Menampilkan {products.length} produk dari server
+      </p>
+      <ProductList
+        products={products}
+        onDelete={handleDeleteProduct}
+        onSave={handleSaveProduct}
       />
-      <p>Menampilkan {products.length} produk dari server</p>
-      <ProductList products={products} />
     </section>
   );
 }

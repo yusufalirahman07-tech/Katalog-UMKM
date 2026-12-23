@@ -11,3 +11,10 @@ export function createMerchant(input: CreateMerchantInput): Promise<Merchant> {
         data: input,
     })
 }
+
+export function deleteMerchant(id: number): Promise<void> {
+    return fetchJson<void>(`/merchants/${id}`, {
+        method: 'DELETE',
+    })
+}
+

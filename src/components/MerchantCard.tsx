@@ -7,6 +7,7 @@ interface MerchantCardProps {
     merchant: Merchant;
     isFavorite?: boolean;
     onToggleFavorite?: () => void;
+    onDelete?: (id: number) => void | Promise<void>;
 }
 
 const TIER_CONFIG: Record<
@@ -22,8 +23,21 @@ export function MerchantCard({
     merchant,
     isFavorite = false,
     onToggleFavorite,
+    onDelete,
 }: MerchantCardProps) {
     const tierInfo = TIER_CONFIG[merchant.tier];
+
+    async function handleDeleteClick() {
+        if (!onDelete) return;
+
+        const isConfirmed = window.confirm(
+            `Apakah Anda yakin ingin menghapus "${merchant.name}"?`,
+        );
+
+        if (isConfirmed) {
+            await onDelete(merchant.id);
+        }
+    }
 
     return (
         <article
@@ -71,6 +85,16 @@ export function MerchantCard({
 
             {merchant.promo_text && (
                 <div className="promo-box">🏷️ {merchant.promo_text}</div>
+            )}
+
+            {onDelete && (
+                <button
+                    type="button"
+                    className="btn-delete"
+                    onClick={handleDeleteClick}
+                >
+                    Hapus
+                </button>
             )}
         </article>
     );

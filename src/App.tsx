@@ -3,6 +3,8 @@ import { MerchantForm } from './components/MerchantForm'
 import { MerchantList } from './components/MerchantList'
 import type { Merchant } from './types/merchant'
 import { MerchantsPage } from './pages/MerchantsPage'
+import ProductsPage from './pages/ProductPage'
+import { CategoriesPage } from './pages/CategoriesPage'
 
 export function App() {
   const [merchants, setMerchants] = useState<Merchant[]>([])
@@ -29,6 +31,12 @@ export function App() {
         <MerchantList merchants={merchants} />
         <MerchantsPage />
       </section>
+
+      <hr className="section-divider" />
+      <ProductsPage />
+
+      <hr className="section-divider" />
+      <CategoriesPage />
     </main>
   )
 }

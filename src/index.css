@@ -506,3 +506,200 @@ body {
   border-color: var(--primary);
   color: #ffffff;
 }
+
+/* =========================================================
+   Dividers, Delete/Edit Buttons & Categories
+   ========================================================= */
+
+.section-divider {
+  margin: 2.25rem 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.products-summary {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.product-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+
+.stock-warning {
+  color: var(--danger) !important;
+  font-weight: 600;
+}
+
+.product-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.product-card button,
+.btn-delete {
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.product-card button[type='button']:first-of-type {
+  background-color: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  color: var(--primary-hover);
+}
+
+.product-card button[type='button']:first-of-type:hover {
+  background-color: #dbeafe;
+}
+
+.product-card button[type='button']:last-of-type,
+.btn-delete {
+  background-color: var(--danger-soft);
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.product-card button[type='button']:last-of-type:hover,
+.btn-delete:hover {
+  background-color: #fee2e2;
+}
+
+.merchant-card .btn-delete {
+  margin-top: 0.75rem;
+  align-self: flex-start;
+}
+
+.btn-delete-sm {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.product-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.product-edit-form h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.product-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.product-edit-form input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.product-edit-form button[type='submit'] {
+  background-color: var(--primary);
+  border: none;
+  color: #ffffff;
+}
+
+.product-edit-form button[type='submit']:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.product-edit-form button[type='button'] {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.product-edit-form button[type='button']:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.category-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.category-section h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.category-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.category-input-row input {
+  flex: 1 1 240px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}

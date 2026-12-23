@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getMerchants } from '../api/merchants'
+import { deleteMerchant, getMerchants } from '../api/merchants'
 import { MerchantList } from '../components/MerchantList'
 import type { Merchant } from '../types/merchant'
 
@@ -74,6 +74,16 @@ export function MerchantsPage() {
         )
     }
 
+    const handleDeleteMerchant = async (id: number) => {
+        try {
+            await deleteMerchant(id)
+            setMerchants((prev) => prev.filter((item) => item.id !== id))
+            setFavoriteIds((prev) => prev.filter((favId) => favId !== id))
+        } catch (error) {
+            alert(error instanceof Error ? error.message : 'Gagal menghapus mitra')
+        }
+    }
+
     const openFilteredCount = filteredMerchants.filter((m) => m.is_open).length
 
     return (
@@ -115,6 +125,7 @@ export function MerchantsPage() {
                     merchants={filteredMerchants}
                     favoriteIds={favoriteIds}
                     onToggleFavorite={handleToggleFavorite}
+                    onDelete={handleDeleteMerchant}
                 />
             )}
         </main>

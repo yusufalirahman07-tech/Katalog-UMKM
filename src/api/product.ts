@@ -1,25 +1,46 @@
-// src/api/product.ts
-import type { CreateProductInput, product } from '../types/product'
-import request from './http'
+import type {
+    CreateProductInput,
+    product as Product,
+    UpdateProductInput,
+} from "../types/product";
+import request from "./http";
+export type { CreateProductInput, Product, UpdateProductInput };
 
-// Fungsi bersih dan terisolasi untuk mengambil daftar produk
-export function getProducts(): Promise<product[]> {
-    return request<product[]>({
-        url: '/products',
-        method: 'GET',
-    })
+export async function getProducts(): Promise<Product[]> {
+    return await request<Product[]>({
+        method: "GET",
+        url: "/products",
+    });
 }
 
 export async function createProduct(
-    data: CreateProductInput,
-): Promise<product> {
-    return await request<product>({
-        method: 'POST',
-        url: '/products',
+    input: CreateProductInput,
+): Promise<Product> {
+    return await request<Product>({
+        method: "POST",
+        url: "/products",
         data: {
-            ...data,
+            ...input,
             created_at: new Date().toISOString(),
             id: Math.floor(Math.random() * 99999),
         },
+    });
+}
+
+export async function updateProduct(
+    id: number,
+    data: UpdateProductInput,
+): Promise<Product> {
+    return await request<Product>({
+        method: "PATCH",
+        url: `/products/${id}`,
+        data,
+    });
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+    return await request<void>({
+        method: "DELETE",
+        url: `/products/${id}`,
     });
 }

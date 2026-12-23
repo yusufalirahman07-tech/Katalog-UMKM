@@ -5,12 +5,14 @@ interface MerchantListProps {
     merchants: Merchant[];
     favoriteIds?: number[];
     onToggleFavorite?: (merchantId: number) => void;
+    onDelete?: (id: number) => void | Promise<void>;
 }
 
 export function MerchantList({
     merchants,
     favoriteIds,
     onToggleFavorite,
+    onDelete,
 }: MerchantListProps) {
     if (merchants.length === 0) {
         return (
@@ -40,6 +42,7 @@ export function MerchantList({
                         onToggleFavorite={
                             onToggleFavorite ? () => onToggleFavorite(merchant.id) : undefined
                         }
+                        onDelete={onDelete}
                     />
                 ))}
             </div>
