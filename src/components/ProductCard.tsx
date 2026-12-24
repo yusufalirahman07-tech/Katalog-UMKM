@@ -1,5 +1,6 @@
 // src/components/ProductCard.tsx
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { product, UpdateProductInput } from "../types/product";
 import { formatRupiah } from "../utils/format";
 import ProductEditForm from "./ProductEditForm";
@@ -47,7 +48,9 @@ export default function ProductCard({
     return (
         <article className="product-card">
             <div className="product-card-header">
-                <h3>{product.name}</h3>
+                <h3>
+                    <Link to={`/products/${product.id}`}>{product.name}</Link>
+                </h3>
                 {product.status === "draft" && <span className="badge">Draft</span>}
             </div>
 

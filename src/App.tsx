@@ -1,42 +1,85 @@
-import { useState } from 'react'
-import { MerchantForm } from './components/MerchantForm'
-import { MerchantList } from './components/MerchantList'
-import type { Merchant } from './types/merchant'
-import { MerchantsPage } from './pages/MerchantsPage'
-import ProductsPage from './pages/ProductPage'
-import { CategoriesPage } from './pages/CategoriesPage'
+// src/App.tsx
+import { Routes, Route, Link, NavLink } from 'react-router-dom'
+import ProductsPage from './pages/ProductsPage'
+import ProductDetailPage from './pages/ProductDetail'
 
-export function App() {
-  const [merchants, setMerchants] = useState<Merchant[]>([])
+function AboutPage() {
+  return (
+    <section className="about-card" aria-labelledby="about-heading">
+      <span className="about-eyebrow">Profil Katalog</span>
+      <h2 id="about-heading">Tentang Mini Katalog UMKM</h2>
+      <p className="about-description">
+        Aplikasi kurasi produk lokal karya pengusaha UMKM Nusantara.
+      </p>
 
-  const handleAddMerchant = (newMerchantData: Omit<Merchant, 'id'>) => {
-    const newMerchant: Merchant = {
-      ...newMerchantData,
-      id: Date.now(),
-    }
-    setMerchants((prev) => [...prev, newMerchant])
-  }
+      <div className="about-highlights">
+        <div className="about-highlight-item">
+          <strong>Kurasi Produk Lokal</strong>
+          <span>
+            Menampilkan ragam kuliner, kerajinan, fashion, dan hasil pertanian daerah.
+          </span>
+        </div>
+        <div className="about-highlight-item">
+          <strong>Kelola Katalog Cepat</strong>
+          <span>
+            Tambah produk baru, perbarui harga serta stok, dan kelola daftar dengan mudah.
+          </span>
+        </div>
+      </div>
 
-  const openCount = merchants.filter((m) => m.is_open).length
+      <Link to="/" className="back-link">
+        ← Kembali ke Beranda
+      </Link>
+    </section>
+  )
+}
 
+function App() {
   return (
     <main className="app-container">
-      <h1>Direktori Mitra UMKM</h1>
-      <MerchantForm onSubmitMerchant={handleAddMerchant} />
+      <header className="app-header app-navbar">
+        <div className="app-brand">
+          <span className="app-badge">UMKM Indonesia</span>
+          <h1>Katalog UMKM Nusantara</h1>
+          <p>Etalase digital kurasi produk lokal karya pelaku usaha Nusantara.</p>
+        </div>
 
-      <section aria-label="Daftar Mitra">
-        <p className="merchant-summary">
-          Menampilkan {merchants.length} mitra ({openCount} sedang buka)
-        </p>
-        <MerchantList merchants={merchants} />
-        <MerchantsPage />
-      </section>
+        <nav className="app-nav" aria-label="Navigasi utama">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? 'nav-link active' : 'nav-link'
+            }
+          >
+            Daftar Produk
+          </NavLink>
+          <NavLink
+            to="/about"
+            className={({ isActive }) =>
+              isActive ? 'nav-link active' : 'nav-link'
+            }
+          >
+            Tentang Kami
+          </NavLink>
+        </nav>
+      </header>
 
-      <hr className="section-divider" />
-      <ProductsPage />
-
-      <hr className="section-divider" />
-      <CategoriesPage />
+      <Routes>
+        <Route path="/" element={<ProductsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        {/* Rute dinamis berparameter :id */}
+        <Route path="/products/:id" element={<ProductDetailPage />} />
+        {/* Tangkap semua URL yang tidak dikenal */}
+        <Route
+          path="*"
+          element={
+            <p>
+              Halaman tidak ditemukan. <Link to="/">Kembali ke Katalog</Link>
+            </p>
+          }
+        />
+      </Routes>
     </main>
   )
 }

@@ -4,12 +4,20 @@ import type {
     UpdateProductInput,
 } from "../types/product";
 import request from "./http";
+
 export type { CreateProductInput, Product, UpdateProductInput };
 
 export async function getProducts(): Promise<Product[]> {
     return await request<Product[]>({
         method: "GET",
         url: "/products",
+    });
+}
+
+export async function getProduct(id: number): Promise<Product> {
+    return await request<Product>({
+        method: "GET",
+        url: `/products/${id}`,
     });
 }
 

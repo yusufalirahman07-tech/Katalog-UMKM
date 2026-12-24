@@ -1,17 +1,17 @@
+// src/main.tsx
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-//import App from './App.tsx';
 import { BrowserRouter } from 'react-router-dom'
-import App2 from './App 2.tsx'
+import './index.css'
+import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    {/* Bungkus seluruh aplikasi dengan BrowserRouter */}
     <BrowserRouter>
-      <App2 />
+      <App />
     </BrowserRouter>
   </StrictMode>,
 )
-
 
 
