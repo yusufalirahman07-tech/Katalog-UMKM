@@ -1,27 +1,44 @@
-import { merchants } from './data/merchant';
-import { MerchantList } from './components/MerchantList';
-import ProductCounter from './components/ProductCounter'
-import UserProfile from './components/userProfile';
-import ContactForm from './components/ContactForm';
-import TodoList from './components/TodoList';
-import Timer from './components/Timer';
+import { useState } from 'react'
+import { MerchantForm } from './components/MerchantForm'
+import { MerchantList } from './components/MerchantList'
+import type { Merchant } from './types/merchant'
+import { MerchantsPage } from './pages/MerchantsPage'
+import ProductsPage from './pages/ProductPage'
+import { CategoriesPage } from './pages/CategoriesPage'
 
 export function App() {
+  const [merchants, setMerchants] = useState<Merchant[]>([])
+
+  const handleAddMerchant = (newMerchantData: Omit<Merchant, 'id'>) => {
+    const newMerchant: Merchant = {
+      ...newMerchantData,
+      id: Date.now(),
+    }
+    setMerchants((prev) => [...prev, newMerchant])
+  }
+
+  const openCount = merchants.filter((m) => m.is_open).length
+
   return (
     <main className="app-container">
-      <header className="app-header">
-        <h1>Direktori Mitra UMKM</h1>
-        <p>Temukan toko dan pengrajin lokal terpercaya di sekitar Anda</p>
-      </header>
+      <h1>Direktori Mitra UMKM</h1>
+      <MerchantForm onSubmitMerchant={handleAddMerchant} />
 
-      <MerchantList merchants={merchants} />
-      <ProductCounter />
-      <UserProfile userId={1} />
-      <ContactForm />
-      <TodoList />
-      <Timer />
+      <section aria-label="Daftar Mitra">
+        <p className="merchant-summary">
+          Menampilkan {merchants.length} mitra ({openCount} sedang buka)
+        </p>
+        <MerchantList merchants={merchants} />
+        <MerchantsPage />
+      </section>
+
+      <hr className="section-divider" />
+      <ProductsPage />
+
+      <hr className="section-divider" />
+      <CategoriesPage />
     </main>
-  );
+  )
 }
 
-export default App;
+export default App

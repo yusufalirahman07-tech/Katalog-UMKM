@@ -1,4 +1,63 @@
 {
+    "merchants": [
+        {
+            "id": 1,
+            "name": "Warung Kopi Merapi",
+            "city": "Yogyakarta",
+            "tier": "verified",
+            "min_order": 0,
+            "promo_text": "Gratis stiker edisi terbatas",
+            "rating": 4.8,
+            "is_open": true
+        },
+        {
+            "id": 2,
+            "name": "Batik Sekar Jagad",
+            "city": "Solo",
+            "tier": "unggulan",
+            "min_order": 150000,
+            "rating": 4.7,
+            "is_open": true
+        },
+        {
+            "id": 3,
+            "name": "Gudeg Yu Djum Cabang Sleman",
+            "city": "Sleman",
+            "tier": "reguler",
+            "min_order": 25000,
+            "promo_text": "Diskon 10% pembelian pertama",
+            "rating": 4.5,
+            "is_open": false
+        },
+        {
+            "id": 4,
+            "name": "Kerajinan Gerabah Kasongan",
+            "city": "Bantul",
+            "tier": "unggulan",
+            "min_order": 50000,
+            "rating": 4.6,
+            "is_open": true
+        },
+        {
+            "id": 5,
+            "name": "Bakpia Pathok Harmoni",
+            "city": "Yogyakarta",
+            "tier": "reguler",
+            "min_order": 0,
+            "promo_text": "Beli 3 kotak bonus 1",
+            "rating": 4.4,
+            "is_open": true
+        },
+        {
+            "id": 6,
+            "name": "Tenun Lurik Klaten Jaya",
+            "city": "Klaten",
+            "tier": "verified",
+            "min_order": 100000,
+            "rating": 4.9,
+            "is_open": false
+        }
+    ],
     "categories": [
         {
             "id": 1,
@@ -20,6 +79,7 @@
     "products": [
         {
             "id": 1,
+            "sku": "KUL-001",
             "name": "Keripik Tempe Original",
             "description": "Keripik tempe renyah tanpa pengawet, kemasan 250 gram.",
             "price": 18000,
@@ -31,6 +91,7 @@
         },
         {
             "id": 2,
+            "sku": "KUL-002",
             "name": "Sambal Bawang Botol",
             "description": "Sambal bawang pedas gurih, tahan 3 bulan, isi 200 gram.",
             "price": 25000,
@@ -42,6 +103,7 @@
         },
         {
             "id": 3,
+            "sku": "KUL-003",
             "name": "Brownies Kukus Cokelat",
             "description": "Brownies kukus lembut, satu loyang isi 8 potong.",
             "price": 35000,
@@ -53,6 +115,7 @@
         },
         {
             "id": 4,
+            "sku": "KRJ-001",
             "name": "Tas Anyaman Pandan",
             "description": "Tas anyaman pandan dengan lapisan kain, ukuran sedang.",
             "price": 120000,
@@ -64,6 +127,7 @@
         },
         {
             "id": 5,
+            "sku": "FSH-001",
             "name": "Kerudung Segi Empat Motif",
             "description": "Kerudung voal segi empat, motif bunga.",
             "price": 65000,
@@ -75,6 +139,7 @@
         },
         {
             "id": 6,
+            "sku": "PRT-001",
             "name": "Madu Hutan Murni",
             "description": "Madu hutan murni tanpa campuran, botol 500 ml.",
             "price": 95000,

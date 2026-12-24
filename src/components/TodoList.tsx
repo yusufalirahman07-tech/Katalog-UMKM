@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 
 function TodoList() {
     const [todos, setTodos] = useState([
@@ -7,7 +7,7 @@ function TodoList() {
     ]);
     const [newTodoText, setNewTodoText] = useState('');
 
-    const addTodo = (e) => {
+    const addTodo = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (newTodoText.trim() === '') return;
 
@@ -19,7 +19,7 @@ function TodoList() {
         setTodos(prevTodos => [...prevTodos, newTodo]);
     };
 
-    const toggleTodo = (id) => {
+    const toggleTodo = (id: number) => {
         setTodos(prevTodos =>
             prevTodos.map(todo =>
                 todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -27,7 +27,7 @@ function TodoList() {
         );
     };
 
-    const deleteTodo = (id) => {
+    const deleteTodo = (id: number) => {
         setTodos(prevTodos => prevTodos.filter(todo => todo.id !== id));
     };
 
